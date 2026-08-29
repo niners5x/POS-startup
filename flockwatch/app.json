@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "FlockWatch",
+    "slug": "flockwatch",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "flockwatch",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.flockwatch.app",
+      "config": {
+        "googleMapsApiKey": "$IOS_GOOGLE_MAPS_API_KEY"
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "FlockWatch shows nearby ALPR and surveillance cameras on the map and needs your location to center the map and calculate distance to cameras.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "FlockWatch monitors your location in the background so it can alert you when you pass within 150 meters of a known camera.",
+        "NSCameraUsageDescription": "FlockWatch needs camera access so you can photograph a camera when reporting it.",
+        "NSPhotoLibraryUsageDescription": "FlockWatch needs photo library access so you can attach an existing photo when reporting a camera.",
+        "UIBackgroundModes": ["location"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.flockwatch.app",
+      "config": {
+        "googleMaps": {
+          "apiKey": "$ANDROID_GOOGLE_MAPS_API_KEY"
+        }
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "FlockWatch monitors your location in the background so it can alert you when you pass within 150 meters of a known camera.",
+          "locationWhenInUsePermission": "FlockWatch shows nearby ALPR and surveillance cameras on the map and needs your location to center the map and calculate distance to cameras.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FlockWatch needs photo library access so you can attach an existing photo when reporting a camera.",
+          "cameraPermission": "FlockWatch needs camera access so you can photograph a camera when reporting it."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#1F6FEB"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      }
+    }
+  }
+}
